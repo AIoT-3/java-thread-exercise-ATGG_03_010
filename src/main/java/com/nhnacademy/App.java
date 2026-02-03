@@ -68,6 +68,6 @@ public class App
         log.debug("threadB 상태: {}", threadB.getState());
 
         // TODO #11 'Application exit!' 메시지를 출력합니다.
-        System.out.println("Application exit!");
+        log.debug("Application exit!");
     }
 }
