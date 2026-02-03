@@ -40,13 +40,13 @@ public class AlertDaemon extends Thread {
     public void run() {
         // TODO #4 1초 간격으로 Alert 데몬 메시지를 지속적으로 출력합니다.
         while(true) {
-            System.out.println(getName() + "데몬 스레드 실행 중...");
             try{
                 Thread.sleep(1000);
             } catch(InterruptedException e){
                 e.printStackTrace();
                 break; // 예외 발생 시 탈출하게 break 추가
             }
+            System.out.println(getName() + "데몬 스레드 실행 중...");
         }
     }
 
