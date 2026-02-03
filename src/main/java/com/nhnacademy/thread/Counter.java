@@ -45,7 +45,7 @@ public class Counter {
             try{
                 Thread.sleep(Duration.ofSeconds(1));
             } catch(InterruptedException e){
-                e.printStackTrace(); // 예외 발생 했을 때 에러 났다고 알려주는 코드
+                log.error("sleep 중 예외 발생", e);
             }
 
                          /* TODO #5 현재 카운트 값을 로그로 출력합니다.
