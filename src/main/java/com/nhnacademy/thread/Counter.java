@@ -14,6 +14,8 @@ package com.nhnacademy.thread;
 
 import lombok.extern.slf4j.Slf4j;
 
+import java.time.Duration;
+
 @Slf4j
 public class Counter {
     private final long countMaxSize;
@@ -21,11 +23,13 @@ public class Counter {
 
     public Counter(long countMaxSize) {
         // TODO #1 countMaxSize가 0보다 작으면 IllegalArgumentException 예외를 발생시킵니다.
-
+        if(countMaxSize < 0){
+            throw new IllegalArgumentException();
+        }
         // TODO #2 this.countMaxSize 필드를 초기화합니다.
-
+        this.countMaxSize = countMaxSize;
         // TODO #3 this.count 값을 0으로 초기화합니다.
-
+        this.count = 0;
     }
 
     public void run() {
@@ -38,12 +42,17 @@ public class Counter {
             */
 
             count++;
+            try{
+                Thread.sleep(Duration.ofSeconds(1));
+            } catch(InterruptedException e){
+                e.printStackTrace(); // 예외 발생 했을 때 에러 났다고 알려주는 코드
+            }
 
                          /* TODO #5 현재 카운트 값을 로그로 출력합니다.
                 출력 형식: "name:{스레드 이름}, count:{카운트 값}"
                 스레드 이름은 Thread.currentThread().getName()으로 가져옵니다.
-                예시: "name:my-thread, count:1"
-             */
+                예시: "name:my-thread, count:1"*/
+            log.info("name:{}, count:{}", Thread.currentThread().getName(), count);
 
         } while (count < countMaxSize);
     }
