@@ -15,8 +15,6 @@ package com.nhnacademy.thread;
 import com.nhnacademy.count.SharedCounter;
 import lombok.extern.slf4j.Slf4j;
 
-import java.util.Objects;
-
 /**
  * 공유 카운터를 주기적으로 증가시키는 작업을 수행하는 Runnable 구현체
  * 인터럽트를 통한 작업 종료 처리를 지원합니다.
