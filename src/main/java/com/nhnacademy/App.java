@@ -15,9 +15,6 @@ package com.nhnacademy;
 import com.nhnacademy.thread.CounterHandler;
 import lombok.extern.slf4j.Slf4j;
 
-import javax.management.monitor.CounterMonitor;
-import javax.management.monitor.Monitor;
-
 /**
  * 모니터를 이용한 스레드 동기화 예제 애플리케이션
  * 스레드 간 통신과 대기/알림 메커니즘을 시연합니다.
@@ -28,7 +25,7 @@ public class App
 
     // TODO #1 모니터로 사용할 객체를 생성합니다.
     /** 스레드 동기화를 위한 모니터 객체 */
-    public static Object monitor = new Object();
+    public static final Object monitor = new Object();
 
     /**
      * 애플리케이션의 진입점
