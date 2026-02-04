@@ -16,7 +16,7 @@ import com.nhnacademy.livelock.Counter;
 
 import java.util.concurrent.locks.Lock;
 import java.util.concurrent.locks.ReentrantLock;
-
+// 라이브 락 확인
 /**
  * Hello world!
  *
