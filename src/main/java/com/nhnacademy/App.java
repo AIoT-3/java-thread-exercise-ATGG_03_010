@@ -16,7 +16,7 @@ import lombok.extern.slf4j.Slf4j;
 
 @Slf4j
 public class App {
-
+    // 이미 코드 구현 다 되있음 점유 대기 확인해보라고 있는 코드
     private static final Object resource1 = new Object();
     private static final Object resource2 = new Object();
 
