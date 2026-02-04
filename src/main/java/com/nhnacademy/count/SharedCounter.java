@@ -21,7 +21,9 @@ public class SharedCounter {
 
     public SharedCounter(long count) {
         // TODO #1-1 생성자를 초기화합니다. count < 0이면 IllegalArgumentException이 발생합니다.
-
+        if(count < 0){
+            throw new IllegalArgumentException();
+        }
         this.count = count;
     }
 
@@ -31,8 +33,8 @@ public class SharedCounter {
      * @return 현재 카운트 값
      */
     // TODO #1-2 메서드 단위로 락을 걸고, count를 반환합니다.
-    public long getCount() {
-        return count;
+    public synchronized long getCount() {
+            return count;
     }
 
             /**
@@ -42,7 +44,10 @@ public class SharedCounter {
              */
             public long increaseAndGet() {
         // TODO #1-3 블록 단위로 락을 걸고 카운트를 1 증가시킨 후(count = count + 1) 증가된 값을 반환합니다.
-        count = count + 1;
+                synchronized (this){
+                    count = count + 1;
+                    // return 안에 넣어야 안전함 <- 중간에 값을 바꿔버리면 다른 값 리턴될 수 있음
+                }
         return count;
     }
 
@@ -53,7 +58,9 @@ public class SharedCounter {
              */
             public long decreaseAndGet() {
         // TODO #1-4 카운트 감소 연산(count = count - 1) 부분에만 락을 걸고, 감소된 값을 반환합니다.
-        count = count - 1;
+        synchronized (this){
+            count = count - 1;
+        }
         return count;
     }
 }
