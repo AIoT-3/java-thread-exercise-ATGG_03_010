@@ -16,7 +16,7 @@ import lombok.extern.slf4j.Slf4j;
 
 @Slf4j
 public class App {
-
+    // 순환 대기 교착 상태 예시 코드
     private static final Object resource1 = new Object();
     private static final Object resource2 = new Object();
 
