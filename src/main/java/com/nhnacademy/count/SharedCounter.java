@@ -23,7 +23,7 @@ public class SharedCounter {
     private long count;
 
     /** 스레드 동기화를 위한 세마포어 */
-    private Semaphore semaphore;
+    private final Semaphore semaphore;
 
             /**
              * 기본 생성자
