@@ -30,8 +30,7 @@ public class SharedCounter {
              * 카운터를 0으로 초기화합니다.
              */
             public SharedCounter() {
-        count = 0L;
-        semaphore = new Semaphore(1); // 여기도 세마포어 생성 해줘야 기본 생성자 객체 만들 때 오류 안남
+        this(0L);
     }
 
             /**
