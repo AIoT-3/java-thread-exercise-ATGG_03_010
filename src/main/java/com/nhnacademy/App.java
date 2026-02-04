@@ -21,7 +21,7 @@ import java.util.Map;
 @Slf4j
 public class App 
 {
-
+    // 기아 상태 확인
     public static void main( String[] args )
     {
 
