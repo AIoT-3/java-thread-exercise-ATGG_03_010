@@ -45,7 +45,8 @@ public class CounterHandler implements Runnable  {
     public void run() {
         // TODO #6 Thread에 의해서 run() 메서드가 호출되면 무한 대기합니다. monitor 객체를 이용해서 구현하세요
         // monitor는 여러 Thread가 동시에 접근할 수 없도록 접근을 제어해야 합니다.
-        synchronized(monitor){
+        synchronized(monitor){ // 임계영역에 누가 들어왔는지 감시하는게 모니터
+            // this 나 자신 인스턴스 그 자체
             try{
                 monitor.wait();
             } catch(InterruptedException e){
