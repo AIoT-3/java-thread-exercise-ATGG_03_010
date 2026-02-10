@@ -24,6 +24,7 @@ public class App
     {
 
         // TODO #1 SharedCounter 객체를 0으로 초기화합니다.
+        // 객체 new로 생성하면 메모리에 저장됨 모니터 객체의 lock을 어떤 스레드가 획득했는지 기록함
         SharedCounter sharedCounter = new SharedCounter(0);
 
         // TODO #2 CounterIncreaseHandler 객체를 생성합니다.
