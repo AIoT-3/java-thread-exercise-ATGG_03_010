@@ -28,6 +28,14 @@ public class AlertDaemon extends Thread {
         // ShutdownHook: JVM이 종료되기 직전에 실행되는 스레드입니다.
         // 프로그램의 정상/비정상 종료 시 필요한 리소스 정리나 로그 기록 등을 처리하며,
         // 예기치 않은 종료 상황에서도 안전한 종료를 보장합니다.
+//        Runnable runnable = new Runnable() {
+//            @Override
+//            public void run() {
+//                System.out.println("JVM 종료");
+//            }
+//        };
+
+
         Runtime.getRuntime().addShutdownHook( // 프로그렘 종료 직전에 무조건 실행해야 할 작업을 등록하는 기능
                 new Thread(() -> {
                     // TODO #3 JVM 종료 시점에 AlertDaemon 스레드가 종료되었음을 알리는 적절한 메시지를 출력합니다.
