@@ -47,8 +47,8 @@ public class SharedCounter {
                  /* TODO #1-1 ReentrantLock을 생성합니다. (mutex는 동시에 하나의 스레드만 접근할 수 있도록 합니다.)
            ReentrantLock은 기본적으로 비공정한 락입니다. 공정성을 보장하도록 true 매개변수를 사용하여 초기화합니다.
          */
-        mutex = new ReentrantLock(true);
-    }
+        mutex = new ReentrantLock(true); // 공정하게 동작하게 하기 위해 true 설정 줄을 세워서 queue라 생각 먼저 들어온게 먼저 나감?
+    } // 비공정 락 false일 때 마지막에 임계영역에 접근한 스레드에게 접근 권한 우선궈 있음 기아 상태 발생할 수 있음
 
             /**
              * 현재 카운트 값을 반환합니다.
@@ -79,7 +79,10 @@ public class SharedCounter {
              * @return 증가된 카운트 값
              */
             public long increaseAndGet() {
-        /* TODO #1-3 카운트를 1 증가시키고(count = count + 1) 증가된 값을 반환합니다.
+                if(mutex.tryLock()){ // 재진입 가능 락
+                    // lock 다시 획득하면 재진입 아니면 밑에거 실행
+                }
+                /* TODO #1-3 카운트를 1 증가시키고(count = count + 1) 증가된 값을 반환합니다.
            1-2와 같이 mutex를 이용하여 동기화를 구현합니다.
         */
                 mutex.lock();
