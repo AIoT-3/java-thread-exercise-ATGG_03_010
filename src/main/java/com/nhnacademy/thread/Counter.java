@@ -17,6 +17,7 @@ import lombok.extern.slf4j.Slf4j;
 import java.time.Duration;
 
 @Slf4j
+
 public class Counter {
     private final long countMaxSize;
     private long count;
